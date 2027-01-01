@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل مدیریت — سامانه چالش‌های زیست‌محیطی</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body style="background:#f1f5f9;min-height:100vh">
+
+<!-- LOGIN -->
+<div id="loginPage" style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px">
+  <div style="background:#fff;border-radius:20px;padding:36px;max-width:400px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.12);text-align:center">
+    <div style="width:64px;height:64px;background:linear-gradient(135deg,#124d2b,#10b981);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <div style="font-size:20px;font-weight:800;color:#1a6b3c;margin-bottom:6px">پنل مدیریت</div>
+    <div style="font-size:13px;color:#6b7280;margin-bottom:24px">سامانه ملی چالش‌های زیست‌محیطی</div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <input type="password" id="adminPass" placeholder="رمز عبور ادمین" style="padding:12px;border:1.5px solid #e5e7eb;border-radius:10px;font-family:Vazirmatn,sans-serif;font-size:14px;text-align:center;outline:none">
+      <div class="errmsg" id="loginErr" style="justify-content:center">⚠ رمز عبور اشتباه است.</div>
+      <button class="btn btn-p" onclick="doLogin()" style="width:100%">ورود به پنل</button>
+    </div>
+    <div style="margin-top:16px;font-size:12px;color:#9ca3af">رمز پیش‌فرض: admin1404</div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="hidden">
+<div class="admin-header">
+  <h1>🌿 پنل مدیریت — سامانه چالش‌های زیست‌محیطی</h1>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)" onclick="expAllCSV()">⬇ خروجی CSV کامل</button>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)" onclick="doLogout()">خروج</button>
+  </div>
+</div>
+
+<div class="admin-wrap">
+  <!-- STATS -->
+  <div class="stat-grid" id="statGrid">
+    <div class="stat-card"><div class="stat-num" id="st1">—</div><div class="stat-lbl">کل شرکت‌ها</div></div>
+    <div class="stat-card"><div class="stat-num" id="st2">—</div><div class="stat-lbl">کل چالش‌ها</div></div>
+    <div class="stat-card"><div class="stat-num" id="st3">—</div><div class="stat-lbl">تحلیل‌شده</div></div>
+    <div class="stat-card"><div class="stat-num" id="st4">—</div><div class="stat-lbl">در انتظار بررسی</div></div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="chart-grid">
+    <div class="chart-card"><div class="chart-title">📊 توزیع بر اساس حوزه فعالیت</div><div id="chartDomain"></div></div>
+    <div class="chart-card"><div class="chart-title">🗺 توزیع بر اساس استان</div><div id="chartProvince"></div></div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <input type="text" id="searchInput" placeholder="🔍 جستجو (نام شرکت، شناسه...)" oninput="filterData()">
+    <select id="filterDomain" onchange="filterData()">
+      <option value="">همه حوزه‌ها</option>
+      <option>نفت، گاز و پتروشیمی</option><option>پالایشگاه‌ها و صنایع پالایشی</option>
+      <option>صنایع شیمیایی</option><option>صنایع معدنی و فلزی</option>
+      <option>صنایع فولاد و سیمان</option><option>صنایع غذایی و کشاورزی</option>
+      <option>صنایع برق و انرژی</option><option>شهرک‌های صنعتی و واحدهای تولیدی</option>
+      <option>سایر صنایع</option>
+    </select>
+    <select id="filterProvince" onchange="filterData()">
+      <option value="">همه استان‌ها</option>
+      <option>تهران</option><option>اصفهان</option><option>خوزستان</option>
+      <option>فارس</option><option>مازندران</option><option>خراسان رضوی</option>
+    </select>
+    <select id="filterStatus" onchange="filterData()">
+      <option value="">همه وضعیت‌ها</option>
+      <option value="pending">در انتظار</option>
+      <option value="analyzed">تحلیل‌شده</option>
+    </select>
+    <button class="btn btn-o btn-sm" onclick="loadData()">↺ بروزرسانی</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>شناسه ثبت</th>
+          <th>نام شرکت</th>
+          <th>حوزه فعالیت</th>
+          <th>استان</th>
+          <th>تعداد چالش</th>
+          <th>وضعیت</th>
+          <th>تاریخ ثبت</th>
+          <th>عملیات</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <tr><td colspan="8" style="text-align:center;padding:30px;color:#9ca3af">در حال بارگذاری...</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination" id="pagination"></div>
+</div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal hidden" id="detailModal" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-title">
+      <span id="modalTitle">جزئیات شرکت</span>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalContent"></div>
+    <div style="margin-top:16px">
+      <div style="font-size:14px;font-weight:700;color:#1a6b3c;margin-bottom:10px">🤖 تحلیل هوش مصنوعی</div>
+      <div class="ai-box" id="aiResult">
+        <div class="ai-loading">برای تحلیل هوش مصنوعی روی دکمه زیر کلیک کنید.</div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-p" onclick="analyzeWithAI()" id="analyzeBtn">🤖 تحلیل با هوش مصنوعی</button>
+        <button class="btn btn-s" onclick="expSingleCSV()">⬇ خروجی CSV</button>
+        <button class="btn btn-s" onclick="expSingleJSON()">⬇ خروجی JSON</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/admin.js"></script>
+</body>
+</html>
