@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فراخوان ملی چالش‌های زیست‌محیطی صنایع</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="loading-overlay hidden" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-txt" id="loadingTxt">در حال ارسال اطلاعات...</div>
+</div>
+
+<header>
+  <div class="h-inner">
+    <div class="h-top">
+      <div class="logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="16" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><path d="M18 6s-8 5-8 12c0 4 3.6 7 8 7s8-3 8-7c0-7-8-12-8-12z" fill="rgba(255,255,255,.25)"/><circle cx="18" cy="18" r="3" fill="white"/><path d="M10 28c2-3 5-5 8-5s6 2 8 5" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div style="font-size:12px;opacity:.8;margin-bottom:3px">سازمان حفاظت محیط زیست | فراخوان ملی ۱۴۰۴</div>
+        <div class="h-title">فراخوان ملی شناسایی چالش‌های زیست‌محیطی صنایع کشور</div>
+        <div class="h-sub">با شناسایی چالش‌ها، مسیر نوآوری و راهکارهای پایدار را هموار کنیم.</div>
+      </div>
+    </div>
+    <div class="h-chips">
+      <div class="chip">🌿 بانک ملی چالش‌ها</div>
+      <div class="chip">🔬 اتصال صنعت و دانشگاه</div>
+      <div class="chip">⚡ فناوری سبز</div>
+      <div class="chip">🚀 Reverse Pitch</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="prog-box" id="progBox">
+  <div class="steps">
+    <div class="step-fill" id="stepFill" style="width:0%"></div>
+    <div class="sn active" id="n1" onclick="gotoStep(1)"><div class="sc" id="c1">۱</div><span class="sl">اطلاعات صنعت</span></div>
+    <div class="sn" id="n2" onclick="gotoStep(2)"><div class="sc" id="c2">۲</div><span class="sl">ثبت چالش‌ها</span></div>
+    <div class="sn" id="n3" onclick="gotoStep(3)"><div class="sc" id="c3">۳</div><span class="sl">ظرفیت همکاری</span></div>
+    <div class="sn" id="n4" onclick="gotoStep(4)"><div class="sc" id="c4">۴</div><span class="sl">تأیید نهایی</span></div>
+  </div>
+  <div class="pbar-row"><div class="pbar"><div class="pbar-fill" id="pbar" style="width:25%"></div></div><div class="ppct" id="ppct">مرحله ۱ از ۴</div></div>
+</div>
+
+<!-- STEP 1 -->
+<div id="s1">
+<div class="card">
+  <div class="c-head">
+    <div class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6b3c" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <div><div class="c-title">اطلاعات شناسنامه صنعت</div><div class="c-desc">اطلاعات پایه واحد صنعتی را تکمیل کنید.</div></div>
+  </div>
+  <div class="grid">
+    <div class="fg full"><label class="fl">نام شرکت / واحد صنعتی <span class="req">*</span></label><input id="f_co" type="text" placeholder="نام رسمی شرکت"><div class="errmsg" id="e_co">⚠ این فیلد الزامی است.</div></div>
+    <div class="fg full"><label class="fl">نام هلدینگ <span class="opt">اختیاری</span></label><input id="f_hld" type="text" placeholder="در صورت وجود"></div>
+    <div class="fg"><label class="fl">حوزه فعالیت <span class="req">*</span></label>
+      <select id="f_dom"><option value="">انتخاب کنید...</option><option>نفت، گاز و پتروشیمی</option><option>پالایشگاه‌ها و صنایع پالایشی</option><option>صنایع شیمیایی</option><option>صنایع معدنی و فلزی</option><option>صنایع فولاد و سیمان</option><option>صنایع غذایی و کشاورزی</option><option>صنایع برق و انرژی</option><option>صنایع دریایی و بندری</option><option>صنایع نساجی و سلولزی</option><option>صنایع خودروسازی و قطعه‌سازی</option><option>شهرک‌های صنعتی و واحدهای تولیدی</option><option>سایر صنایع</option></select>
+      <div class="errmsg" id="e_dom">⚠ حوزه فعالیت را انتخاب کنید.</div></div>
+    <div class="fg"><label class="fl">نوع فعالیت <span class="req">*</span></label>
+      <select id="f_act"><option value="">انتخاب کنید...</option><option>تولیدی</option><option>خدماتی</option><option>استخراجی و معدنی</option><option>پالایشی و فرآوری</option><option>انرژی و نیروگاهی</option><option>لجستیک و حمل‌ونقل</option><option>سایر</option></select>
+      <div class="errmsg" id="e_act">⚠ نوع فعالیت را انتخاب کنید.</div></div>
+    <div class="fg"><label class="fl">استان <span class="req">*</span></label>
+      <select id="f_prv"><option value="">انتخاب استان...</option><option>آذربایجان شرقی</option><option>آذربایجان غربی</option><option>اردبیل</option><option>اصفهان</option><option>البرز</option><option>ایلام</option><option>بوشهر</option><option>تهران</option><option>چهارمحال و بختیاری</option><option>خراسان جنوبی</option><option>خراسان رضوی</option><option>خراسان شمالی</option><option>خوزستان</option><option>زنجان</option><option>سمنان</option><option>سیستان و بلوچستان</option><option>فارس</option><option>قزوین</option><option>قم</option><option>کردستان</option><option>کرمان</option><option>کرمانشاه</option><option>کهگیلویه و بویراحمد</option><option>گلستان</option><option>گیلان</option><option>لرستان</option><option>مازندران</option><option>مرکزی</option><option>هرمزگان</option><option>همدان</option><option>یزد</option></select>
+      <div class="errmsg" id="e_prv">⚠ استان را انتخاب کنید.</div></div>
+    <div class="fg"><label class="fl">شهرستان <span class="req">*</span></label><input id="f_city" type="text" placeholder="نام شهرستان"><div class="errmsg" id="e_city">⚠ این فیلد الزامی است.</div></div>
+    <div class="fg full"><label class="fl">آدرس <span class="opt">اختیاری</span></label><input id="f_adr" type="text" placeholder="آدرس محل استقرار"></div>
+    <div class="fg full"><label class="fl">نام مدیرعامل <span class="req">*</span></label><input id="f_ceo" type="text" placeholder="نام و نام خانوادگی"><div class="errmsg" id="e_ceo">⚠ این فیلد الزامی است.</div></div>
+  </div>
+  <div class="divider"><span>نماینده فنی (محیط زیست / HSE)</span></div>
+  <div class="grid">
+    <div class="fg"><label class="fl">نام و نام خانوادگی <span class="req">*</span></label><input id="f_tn" type="text" placeholder="نام کامل"><div class="errmsg" id="e_tn">⚠ الزامی است.</div></div>
+    <div class="fg"><label class="fl">سمت <span class="req">*</span></label><input id="f_tt" type="text" placeholder="مثال: مدیر محیط زیست"><div class="errmsg" id="e_tt">⚠ الزامی است.</div></div>
+    <div class="fg"><label class="fl">شماره تماس <span class="req">*</span></label><input id="f_tp" type="tel" placeholder="09xxxxxxxxx" dir="ltr" style="text-align:right"><div class="errmsg" id="e_tp">⚠ شماره موبایل معتبر وارد کنید.</div></div>
+    <div class="fg"><label class="fl">ایمیل <span class="req">*</span></label><input id="f_te" type="email" placeholder="example@co.ir" dir="ltr" style="text-align:right"><div class="errmsg" id="e_te">⚠ ایمیل معتبر وارد کنید.</div></div>
+  </div>
+  <div class="divider"><span>نماینده مدیریتی</span></div>
+  <div class="grid">
+    <div class="fg"><label class="fl">نام و نام خانوادگی <span class="req">*</span></label><input id="f_mn" type="text" placeholder="نام کامل"><div class="errmsg" id="e_mn">⚠ الزامی است.</div></div>
+    <div class="fg"><label class="fl">سمت <span class="req">*</span></label><input id="f_mt" type="text" placeholder="مثال: معاون محیط زیست"><div class="errmsg" id="e_mt">⚠ الزامی است.</div></div>
+    <div class="fg"><label class="fl">شماره تماس <span class="req">*</span></label><input id="f_mp" type="tel" placeholder="09xxxxxxxxx" dir="ltr" style="text-align:right"><div class="errmsg" id="e_mp">⚠ شماره موبایل معتبر وارد کنید.</div></div>
+    <div class="fg"><label class="fl">ایمیل <span class="opt">اختیاری</span></label><input id="f_me" type="email" placeholder="example@co.ir" dir="ltr" style="text-align:right"><div class="errmsg" id="e_me">⚠ ایمیل معتبر وارد کنید.</div></div>
+  </div>
+  <div class="actions"><div></div><button class="btn btn-p" onclick="next(1)">مرحله بعد &#8594;</button></div>
+</div></div>
+
+<!-- STEP 2 -->
+<div id="s2" class="hidden">
+<div class="card">
+  <div class="c-head">
+    <div class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6b3c" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div>
+    <div><div class="c-title">ثبت چالش‌های زیست‌محیطی</div><div class="c-desc">به ترتیب اولویت ثبت کنید.</div></div>
+  </div>
+  <div class="info-box">📌 فقط عنوان و توضیح کوتاه وارد کنید. ارائه راهکار الزامی نیست.<div class="pri-hint">⭐ چالش شماره ۱ مهم‌ترین اولویت شماست.</div></div>
+  <div id="cCont"></div>
+  <button class="add-btn" id="addBtn" onclick="addCh()">+ افزودن چالش جدید</button>
+  <div class="ctr">تعداد: <b id="cCnt">۰</b> از <b>۱۰</b></div>
+  <div class="errmsg" id="e_ch" style="margin-top:8px">⚠ حداقل یک چالش ثبت کنید.</div>
+  <div class="actions"><button class="btn btn-s" onclick="prev(2)">&#8592; قبل</button><button class="btn btn-p" onclick="next(2)">بعد &#8594;</button></div>
+</div></div>
+
+<!-- STEP 3 -->
+<div id="s3" class="hidden">
+<div class="card">
+  <div class="c-head">
+    <div class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6b3c" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <div><div class="c-title">ظرفیت همکاری</div><div class="c-desc">میزان آمادگی شرکت را مشخص کنید.</div></div>
+  </div>
+  <div id="qWrap"></div>
+  <div class="actions"><button class="btn btn-s" onclick="prev(3)">&#8592; قبل</button><button class="btn btn-p" onclick="next(3)">بازبینی نهایی &#8594;</button></div>
+</div></div>
+
+<!-- STEP 4 -->
+<div id="s4" class="hidden">
+<div class="card">
+  <div class="c-head">
+    <div class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6b3c" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+    <div><div class="c-title">بازبینی و تأیید نهایی</div><div class="c-desc">اطلاعات را مرور و تأیید کنید.</div></div>
+  </div>
+  <div class="rsec"><div class="rtitle">🏭 اطلاعات شرکت</div><div id="rv1"></div><button class="btn btn-o btn-sm" onclick="gotoStep(1)">✏ ویرایش</button></div>
+  <div class="rsec"><div class="rtitle">👤 نمایندگان</div><div id="rv2"></div><button class="btn btn-o btn-sm" onclick="gotoStep(1)">✏ ویرایش</button></div>
+  <div class="rsec"><div class="rtitle">📋 چالش‌ها</div><div id="rv3"></div><button class="btn btn-o btn-sm" onclick="gotoStep(2)">✏ ویرایش</button></div>
+  <div class="rsec"><div class="rtitle">🤝 ظرفیت همکاری</div><div id="rv4"></div><button class="btn btn-o btn-sm" onclick="gotoStep(3)">✏ ویرایش</button></div>
+  <div class="consent-box">
+    <div class="consent-txt">اینجانب به نمایندگی از شرکت، صحت اطلاعات را تأیید نموده و موافقت خود را با انتشار عمومی عناوین چالش‌ها اعلام می‌نمایم.</div>
+    <div class="chk-row" onclick="toggleCk('ck1')"><div class="cbox" id="ck1"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="chk-lbl">صحت اطلاعات را تأیید می‌کنم. <span class="req">*</span></span></div>
+    <div class="errmsg" id="e_ck1" style="margin-right:28px">⚠ تأیید الزامی است.</div>
+    <div class="chk-row" onclick="toggleCk('ck2')" style="margin-top:6px"><div class="cbox" id="ck2"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="chk-lbl">با انتشار عمومی عناوین چالش‌ها موافقم. <span class="req">*</span></span></div>
+    <div class="errmsg" id="e_ck2" style="margin-right:28px">⚠ موافقت الزامی است.</div>
+  </div>
+  <div class="actions"><button class="btn btn-s" onclick="prev(4)">&#8592; قبل</button><button class="btn btn-p btn-lg" onclick="submit()" id="submitBtn">✔ ثبت نهایی در سامانه</button></div>
+</div></div>
+
+<!-- SUCCESS -->
+<div id="sOK" class="hidden">
+<div class="card">
+  <div class="succ">
+    <div class="s-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="s-title">اطلاعات با موفقیت در سامانه ثبت شد</div>
+    <div class="s-desc">اطلاعات شرکت <strong id="okCo"></strong> در بانک اطلاعاتی ملی ذخیره شد.</div>
+    <div class="sinfo">
+      🔖 <strong>شناسه ثبت: <span id="okID" style="font-family:monospace;color:#1a6b3c"></span></strong><br>
+      این شناسه را برای پیگیری نزد خود نگه دارید.<br>
+      کارشناسان سازمان اطلاعات شما را بررسی و تحلیل خواهند کرد.
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-o" onclick="window.print()">🖨 چاپ رسید</button>
+      <button class="btn btn-p" onclick="newForm()">↺ ثبت شرکت جدید</button>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<div class="toast" id="toast">✅ اطلاعات ذخیره شد</div>
+<script src="assets/form.js"></script>
+</body>
+</html>
